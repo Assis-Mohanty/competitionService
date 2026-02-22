@@ -7,9 +7,9 @@ export interface IcompetitionService{
     getCompetition(id:string):Promise<ICompetition|null>
     getAllCompetitions():Promise<ICompetition[]>
     deleteCompetition(id:string):Promise<boolean>
-    createCompetitionParticipant(competitionId:string, participantId:string):Promise<void>
+    createCompetitionParticipant(competitionId:string, userId:string):Promise<void>
     getCompetitionParticipants(competitionId:string):Promise<CompetitionParticipant[]>
-    deleteCompetitionParticipant(competitionId:string, participantId:string):Promise<boolean>
+    deleteCompetitionParticipant(competitionId:string, userId:string):Promise<boolean>
     submitInCompetition(problemId:string, competitionId:string, code:string, language:string, userId:string):Promise<void>
 }
 
@@ -31,14 +31,14 @@ export class CompetitionService implements IcompetitionService{
         const competition = await this.competitionRepository.getCompetition(competitionId)
         return competition?.problemIds || []
     }
-    async createCompetitionParticipant(competitionId:string, participantId:string): Promise<void> {
-        return await this.competitionRepository.createCompetitionParticipant(competitionId, participantId)
+    async createCompetitionParticipant(competitionId:string, userId:string): Promise<void> {
+        return await this.competitionRepository.createCompetitionParticipant(competitionId, userId)
     }
     async getCompetitionParticipants(competitionId:string): Promise<CompetitionParticipant[]> {
         return await this.competitionRepository.getCompetitionParticipants(competitionId)
     }
-    async deleteCompetitionParticipant(competitionId:string, participantId:string): Promise<boolean> {
-        return await this.competitionRepository.deleteCompetitionParticipant(competitionId, participantId)
+    async deleteCompetitionParticipant(competitionId:string, userId:string): Promise<boolean> {
+        return await this.competitionRepository.deleteCompetitionParticipant(competitionId, userId)
     }
     async submitInCompetition(problemId:string, competitionId:string, code:string, language:string, userId:string): Promise<void> {
         try{

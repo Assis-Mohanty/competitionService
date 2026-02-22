@@ -29,12 +29,12 @@ export async function deleteCompetition(req: Request, res: Response): Promise<vo
 
 export async function createCompetitionParticipant(req: Request, res: Response): Promise<void> {
     const competitionId: string = req.params.id;
-    const participantId = req.get('x-user-id');
-    if (!participantId) {
+    const userId = req.get('x-user-id');
+    if (!userId) {
         res.status(401).json({ message: "Unauthorized" })
         return
     }
-    await competitionService.createCompetitionParticipant(competitionId, participantId as string)
+    await competitionService.createCompetitionParticipant(competitionId, userId as string)
     res.status(201).json({ message: "Competition participant created successfully" })
 }
 export async function getCompetitionParticipants(req: Request, res: Response): Promise<void> {
@@ -44,12 +44,12 @@ export async function getCompetitionParticipants(req: Request, res: Response): P
 }
 export async function deleteCompetitionParticipant(req: Request, res: Response): Promise<void> {
     const competitionId: string = req.params.id;
-    const participantId = req.get('x-user-id');
-    if (!participantId) {
+    const userId = req.get('x-user-id');
+    if (!userId) {
         res.status(401).json({ message: "Unauthorized" })
         return
     }
-    await competitionService.deleteCompetitionParticipant(competitionId, participantId as string)
+    await competitionService.deleteCompetitionParticipant(competitionId, userId as string)
     res.status(200).json({ message: "Competition participant deleted successfully" })
 }
 
@@ -62,7 +62,7 @@ export async function submitInCompetition(req: Request, res: Response): Promise<
         res.status(400).json({ message: "Missing required fields" });
         return;
      }
-     
+    
     const userId = req.get('x-user-id');
     if (!userId) {
         res.status(401).json({ message: "Unauthorized" })
