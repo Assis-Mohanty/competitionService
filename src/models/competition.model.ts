@@ -1,6 +1,6 @@
 import mongoose, { Schema } from "mongoose";
 
-export interface CompetitionModel{
+export interface ICompetition{
     title:string
     startTime:Date;
     endTime:Date;
@@ -15,7 +15,7 @@ export interface CompetitionParticipant {
   joinedAt: Date;
 }
 
-const competitionSchema= new Schema<CompetitionModel>({
+const competitionSchema= new Schema<ICompetition>({
     title:{
         type:String,
         required:true
@@ -53,6 +53,6 @@ const competitionParticipantSchema = new Schema<CompetitionParticipant>({
     }
 })
 
-export const Competition = mongoose.model<CompetitionModel>('Competition',competitionSchema)
+export const Competition = mongoose.model<ICompetition>('Competition',competitionSchema)
 export const ComepetitionParticipant = mongoose.model<CompetitionParticipant>('CompetitionParticipant',competitionParticipantSchema)
 
