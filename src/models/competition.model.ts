@@ -4,7 +4,6 @@ export interface ICompetition{
     title:string
     startTime:Date;
     endTime:Date;
-    freezeTime?:Date;
     problemIds:string[];
     createdAt:Date;
 }
@@ -54,5 +53,40 @@ const competitionParticipantSchema = new Schema<CompetitionParticipant>({
 })
 
 export const Competition = mongoose.model<ICompetition>('Competition',competitionSchema)
-export const ComepetitionParticipant = mongoose.model<CompetitionParticipant>('CompetitionParticipant',competitionParticipantSchema)
+export const CompetitionParticipant = mongoose.model<CompetitionParticipant>('CompetitionParticipant',competitionParticipantSchema)
+competitionParticipantSchema.index({ competitionId: 1, userId: 1 }, { unique: true })
+competitionSchema.index({ startTime: 1, endTime: 1 }, { unique: true })
 
+export interface SubmitCompetition {
+    problemId: string;
+    competitionId: string;
+    code: string;
+    language: string;
+    userId: string;
+}   
+
+const submitCompetitionSchema = new Schema<SubmitCompetition>({
+    problemId:{
+        type:String,
+        required:true
+    },
+    competitionId:{
+        type:String,
+        required:true
+    },
+    code:{
+        type:String,
+        required:true
+    },
+    language:{
+        type:String,
+        required:true
+    },
+    userId:{
+        type:String,
+        required:true
+    }
+})
+
+export const SubmitCompetition = mongoose.model<SubmitCompetition>('SubmitCompetition',submitCompetitionSchema)
+submitCompetitionSchema.index({ problemId: 1, competitionId: 1 }, { unique: true })

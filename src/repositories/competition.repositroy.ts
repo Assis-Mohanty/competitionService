@@ -1,4 +1,4 @@
-import { ComepetitionParticipant, Competition, CompetitionParticipant, ICompetition} from "../models/competition.model";
+import { Competition, CompetitionParticipant, ICompetition } from "../models/competition.model";
 
 export interface IcompetitionRepository{
     createCompetition(competitionData : ICompetition):Promise<void>
@@ -7,7 +7,9 @@ export interface IcompetitionRepository{
     deleteCompetitions(id:string):Promise<boolean>
     createCompetitionParticipant(competitionId:string, participantId:string):Promise<void>
     getCompetitionParticipants(competitionId:string):Promise<CompetitionParticipant[]>
+    existsParticipant(competitionId:string, userId:string):Promise<boolean>
     deleteCompetitionParticipant(competitionId:string, participantId:string):Promise<boolean>
+    
 }
 
 export class CompetitionRepository implements IcompetitionRepository{
@@ -26,14 +28,18 @@ export class CompetitionRepository implements IcompetitionRepository{
         return result !=null
     }
     async createCompetitionParticipant(competitionId:string, participantId:string): Promise<void> {
-        const competitionParticipant = await new ComepetitionParticipant({competitionId, participantId, joinedAt:new Date()})
+        const competitionParticipant = await new CompetitionParticipant({competitionId, participantId, joinedAt:new Date()})
         await competitionParticipant.save()
     }
     async getCompetitionParticipants(competitionId:string): Promise<CompetitionParticipant[]> {
-        return await ComepetitionParticipant.find({competitionId})
+        return await CompetitionParticipant.find({competitionId})
     }
     async deleteCompetitionParticipant(competitionId:string, participantId:string): Promise<boolean> {
-        const result = await ComepetitionParticipant.findByIdAndDelete({competitionId, participantId})
+        const result = await CompetitionParticipant.findByIdAndDelete({competitionId, participantId})
+        return result !=null
+    }
+    async existsParticipant(competitionId:string, userId:string): Promise<boolean> {
+        const result = await CompetitionParticipant.findOne({competitionId, userId})
         return result !=null
     }
 }
